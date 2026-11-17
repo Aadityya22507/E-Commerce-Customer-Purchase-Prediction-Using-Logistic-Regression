@@ -1,0 +1,106 @@
+{
+  "records": 10000,
+  "columns": 19,
+  "purchase_count": 6480,
+  "no_purchase_count": 3520,
+  "purchase_rate_percent": 64.8,
+  "missing_by_column": {
+    "Age": 238,
+    "Gender": 204,
+    "Device_Type": 145,
+    "Traffic_Source": 240,
+    "Membership_Type": 209,
+    "Payment_Method": 213,
+    "Session_Duration_Min": 224,
+    "Cart_Value_INR": 325,
+    "Discount_Percent": 211,
+    "Days_Since_Last_Visit": 180,
+    "Customer_Rating": 325
+  },
+  "purchase_rates_by_category": {
+    "Gender": {
+      "Male": 64.89,
+      "Female": 64.84,
+      "Missing": 64.22,
+      "Other": 63.16
+    },
+    "Device_Type": {
+      "Tablet": 67.14,
+      "Desktop": 66.66,
+      "Missing": 65.52,
+      "Mobile": 63.56
+    },
+    "Traffic_Source": {
+      "Email": 70.06,
+      "Paid Ads": 65.12,
+      "Missing": 64.17,
+      "Social Media": 63.51,
+      "Organic": 63.48,
+      "Referral": 62.99
+    },
+    "Membership_Type": {
+      "Premium": 72.13,
+      "Regular": 66.07,
+      "Missing": 63.64,
+      "New": 60.99
+    },
+    "Payment_Method": {
+      "UPI": 65.66,
+      "Credit Card": 64.98,
+      "Cash on Delivery": 64.34,
+      "Wallet": 64.3,
+      "Debit Card": 64.14,
+      "Missing": 62.91
+    }
+  },
+  "numeric_purchase_means": {
+    "Age": {
+      "0": 34.14,
+      "1": 34.12
+    },
+    "Session_Duration_Min": {
+      "0": 11.74,
+      "1": 13.86
+    },
+    "Pages_Viewed": {
+      "0": 6.93,
+      "1": 7.46
+    },
+    "Products_Viewed": {
+      "0": 3.7,
+      "1": 4.15
+    },
+    "Cart_Items": {
+      "0": 1.14,
+      "1": 1.73
+    },
+    "Cart_Value_INR": {
+      "0": 1630.08,
+      "1": 2065.42
+    },
+    "Discount_Percent": {
+      "0": 11.63,
+      "1": 12.48
+    },
+    "Previous_Orders": {
+      "0": 2.81,
+      "1": 3.1
+    },
+    "Days_Since_Last_Visit": {
+      "0": 14.88,
+      "1": 12.46
+    },
+    "Email_Open_Rate": {
+      "0": 0.49,
+      "1": 0.51
+    },
+    "Customer_Rating": {
+      "0": 3.74,
+      "1": 3.8
+    },
+    "Returns_Last_Year": {
+      "0": 0.65,
+      "1": 0.57
+    }
+  }
+}
