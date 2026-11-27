@@ -1,190 +1,236 @@
 # E-Commerce Customer Purchase Prediction Using Logistic Regression
 
+**Author:** Aadityya Manoj Naik  
 **Company:** ShopSmart  
-**Domain:** E-Commerce  
-**Learning type:** Supervised Learning  
-**ML category:** Binary Classification  
-**Algorithm:** Logistic Regression
+**Domain:** E-Commerce Analytics  
+**Learning Type:** Supervised Learning  
+**ML Category:** Binary Classification  
+**Algorithm:** Logistic Regression  
+**Tools:** Python, Pandas, NumPy, Matplotlib, Seaborn, Scikit-learn, Jupyter Notebook
 
-## 1. Project introduction
+## 1. Project Overview
 
-ShopSmart is an e-commerce platform where customers browse products, add items to their carts and decide whether to complete an order. The company has customer and website-session information, but it needs a simple way to estimate which sessions are more likely to end in a purchase.
+In this project, I developed a machine learning model to predict whether an e-commerce customer will complete a purchase during a website session.
 
-This project uses the supplied 10,000-record dataset to study customer activity and build a Logistic Regression model. The prediction target is `Purchase`: **0 means No Purchase** and **1 means Purchase**. The work follows the objectives in the Sapphire IQ project brief: understand the dataset, preprocess it, train Logistic Regression, evaluate it and make predictions for new customers.
+The project uses customer demographics, browsing activity, cart information and previous order details to study purchasing behaviour. I used Logistic Regression to classify customer sessions into two categories: Purchase (1) and No Purchase (0).
 
-## 2. Problem statement
+The project follows the objectives provided in the Sapphire IQ project brief, including data exploration, preprocessing, model training, evaluation and predictions for new customers.
 
-ShopSmart does not have an automated method to identify likely buyers from customer demographics, browsing activity, cart details and previous order information. The dataset also contains missing values, outliers and categorical columns. These issues must be handled before training a classification model. The aim is to predict whether a customer will purchase during a website session and provide information that can support customer targeting and marketing decisions.
+## 2. Problem Statement
 
-## 3. Objectives
+ShopSmart needs a simple way to identify customer sessions that are more likely to result in a purchase.
 
-1. Understand the e-commerce dataset and perform exploratory data analysis.
-2. Handle missing values and outliers, encode categorical data and scale features.
-3. Develop a Logistic Regression model to predict customer purchase behaviour.
-4. Evaluate the model and predict purchase decisions for new customer records.
+The supplied dataset contains missing values, outliers and categorical features that need to be handled before training a machine learning model.
 
-## 4. Dataset description
+The objective is to prepare the data, build a Logistic Regression classifier and evaluate how well it predicts customer purchase decisions.
 
-The original CSV file is retained without modification: `Ecommerce_Purchase_Prediction_DataSet.csv`.
+## 3. Project Objectives
 
-- **Records:** 10,000
-- **Columns:** 19
-- **Target:** `Purchase`
-- **Identifier:** `Customer_ID` (kept in the CSV but excluded from model inputs)
-- **Numerical information:** age, session duration, pages and products viewed, cart items and value, discount, previous orders, days since last visit, email open rate, customer rating and returns.
-- **Categorical information:** gender, device type, traffic source, membership type and payment method.
+- Understand the e-commerce dataset through exploratory data analysis.
+- Handle missing values and unusual numerical values.
+- Encode categorical features and scale input variables.
+- Develop a Logistic Regression classification model.
+- Evaluate model performance using classification metrics.
+- Predict purchase decisions for new customer records.
 
-The target contains 6,480 purchase records (64.8%) and 3,520 no-purchase records (35.2%). Eleven columns contain missing values. The largest missing counts are `Cart_Value_INR` (325) and `Customer_Rating` (325). Missing values are handled inside the training pipeline rather than by calculating replacement values from the complete dataset.
+## 4. Dataset Description
 
-## 5. Technologies used
+**Dataset file:** `Ecommerce_Purchase_Prediction_DataSet.csv`
+
+| Detail | Information |
+|---|---|
+| Total records | 10,000 |
+| Total columns | 19 |
+| Target column | Purchase |
+| Identifier | Customer_ID |
+| Purchase records | 6,480 (64.8%) |
+| No-purchase records | 3,520 (35.2%) |
+
+The dataset contains the following types of information:
+
+- **Numerical features:** Age, session duration, pages viewed, products viewed, cart items, cart value, discount, previous orders, days since last visit, email open rate, customer rating and returns.
+- **Categorical features:** Gender, device type, traffic source, membership type and payment method.
+
+The `Customer_ID` column is retained in the original dataset but excluded from model inputs because it is an identifier rather than a behavioural measurement.
+
+## 5. Data Preparation and Preprocessing
+
+I used a Scikit-learn preprocessing pipeline to prepare the dataset before model training.
+
+The main steps were:
+
+1. Loaded and inspected the original CSV dataset.
+2. Performed exploratory data analysis and checked missing values.
+3. Split the dataset into 80% training data and 20% testing data using stratification and `random_state=42`.
+4. Filled missing numerical values using median imputation.
+5. Handled numerical outliers using IQR-based capping.
+6. Filled missing categorical values using the most frequent value.
+7. Converted categorical values into numerical features using One-Hot Encoding.
+8. Applied StandardScaler to the transformed features.
+9. Trained the model using the processed training data.
+
+All preprocessing steps were fitted using training data only. This helps prevent information from the test dataset from influencing the training process.
+
+## 6. Technologies Used
 
 - Python
 - Jupyter Notebook
-- Pandas and NumPy for data handling
-- Matplotlib and Seaborn for charts
-- Scikit-learn for preprocessing, Logistic Regression and evaluation
-- Joblib for saving and loading model artifacts
+- Pandas and NumPy
+- Matplotlib and Seaborn
+- Scikit-learn
+- Joblib
 
-## 6. Methodology
+## 7. Exploratory Data Analysis
 
-1. Load the supplied CSV and inspect its structure.
-2. Perform exploratory analysis and create the charts in `plots/`.
-3. Remove `Customer_ID` from the model features because it is an identifier, not a customer behaviour measurement.
-4. Separate the input features from the `Purchase` target.
-5. Split the records into 80% training and 20% testing sets using `random_state=42` and stratification.
-6. Fit the preprocessing steps using training data only:
-   - Numerical missing values: median imputation.
-   - Numerical outliers: IQR-based capping, with limits learned from the training partition.
-   - Categorical missing values: most-frequent-value imputation.
-   - Categorical encoding: one-hot encoding, with unseen categories safely ignored during prediction.
-   - Feature scaling: `StandardScaler`, fitted only on training data. It is applied to numerical and encoded categorical features.
-7. Train Logistic Regression on the transformed training data.
-8. Evaluate once on the held-out test data and save the fitted model and preprocessing pipeline.
+The project includes visualizations to understand customer behaviour and dataset characteristics.
 
-The preprocessing steps are combined in a Scikit-learn pipeline. This keeps the training and prediction transformations together and prevents test-set statistics from being used to fit preprocessing. It also means a new customer can be supplied with readable category values such as `Mobile`, `Email` or `Premium` rather than manually encoded numbers.
-
-## 7. Why Logistic Regression was selected
-
-The Sapphire IQ brief specifies Logistic Regression, so the project keeps that algorithm. It is suitable for this binary target because it estimates the probability of the two purchase outcomes. It is also a useful model for a college project because its results can be evaluated with standard classification measures and its coefficients can be inspected to understand how input features are associated with the predicted class. The model is a practical baseline; it is not assumed to capture every complex customer behaviour pattern.
-
-## 8. Exploratory data analysis and observations
-
-The `plots/` folder contains the following charts:
-
-| File | What it shows |
+| Chart | Purpose |
 |---|---|
-| `01_target_distribution.png` | Counts and share of purchase/no-purchase records |
-| `02_numerical_distributions.png` | Distributions of numerical customer and session features |
-| `03_categorical_distributions.png` | Counts for the categorical features |
-| `04_purchase_rate_by_category.png` | Purchase rate within each category, compared with the overall rate |
-| `05_correlation_heatmap.png` | Pairwise correlations among numerical features and the target |
-| `06_boxplots_vs_purchase.png` | Numerical feature distributions grouped by purchase outcome |
-| `07_missing_values.png` | Missing-value percentage by column |
-| `08_feature_coefficients.png` | Largest absolute Logistic Regression coefficients after encoding |
-| `09_confusion_matrix.png` | Correct and incorrect test-set classifications |
-| `10_roc_auc_curve.png` | True-positive and false-positive trade-off |
-| `11_train_vs_test.png` | Training and test metrics side by side |
-| `12_metrics_dashboard.png` | Test-set metric summary |
+| Target Distribution | Purchase and no-purchase distribution |
+| Numerical Distributions | Distribution of numerical features |
+| Categorical Distributions | Distribution of categorical features |
+| Purchase Rate by Category | Purchase rates across customer categories |
+| Correlation Heatmap | Relationships among numerical variables |
+| Boxplots vs Purchase | Numerical feature comparisons by purchase outcome |
+| Missing Values | Missing-value percentage by column |
+| Feature Coefficients | Important Logistic Regression coefficients |
+| Confusion Matrix | Correct and incorrect predictions |
+| ROC-AUC Curve | Classification performance |
+| Train vs Test | Comparison of training and testing metrics |
+| Metrics Dashboard | Summary of model evaluation results |
 
-Observations from the supplied dataset:
+## 8. Key Findings
 
-- Purchases make up 64.8% of the records, so the target is not evenly balanced. Accuracy should therefore be read together with precision, recall, F1-score and the confusion matrix.
-- The observed purchase rate is highest for Premium membership (72.13%) and lowest for New membership (60.99%). This is an association in this dataset, not proof that membership status causes a purchase.
-- Sessions attributed to Email have a 70.06% purchase rate, higher than the overall 64.8% rate. This may be worth exploring when planning email campaigns, but campaign impact would need a separate test.
-- Purchasers have a higher average session duration (13.86 minutes) than non-purchasers (11.74 minutes), and a higher average cart item count (1.73 compared with 1.14).
-- Average cart value is ₹2,065.42 for purchasers and ₹1,630.08 for non-purchasers. Cart activity and value are useful behavioural signals to examine.
-- The average days since last visit is lower for purchasers (12.46) than non-purchasers (14.88), which is consistent with more recent visitors being somewhat more engaged in this dataset.
-- Gender purchase rates are close to one another (Female 64.84%, Male 64.89%, Other 63.16%). The observed differences are small and should not be overstated.
+The following observations were obtained from the supplied dataset:
 
-These are descriptive findings from this dataset. They do not establish cause and effect or guarantee the same patterns for ShopSmart's future customers.
+- Purchases account for 64.8% of all records, while no-purchase sessions account for 35.2%.
+- Premium membership has the highest observed purchase rate at 72.13%.
+- New membership has the lowest observed purchase rate at 60.99%.
+- Email traffic sessions have a purchase rate of 70.06%, above the overall rate of 64.8%.
+- Purchasers have an average session duration of 13.86 minutes, compared with 11.74 minutes for non-purchasers.
+- Purchasers have an average cart item count of 1.73, compared with 1.14 for non-purchasers.
+- Average cart value is ₹2,065.42 for purchasers and ₹1,630.08 for non-purchasers.
+- Average days since the last visit is 12.46 for purchasers and 14.88 for non-purchasers.
+- Purchase rates across gender categories are close: Female 64.84%, Male 64.89% and Other 63.16%.
 
-## 9. Model training and evaluation
+These findings describe patterns in the supplied dataset. They do not prove that any particular customer characteristic causes a purchase.
 
-The data is split into 8,000 training records and 2,000 testing records. The following results were generated by running the updated script with the fixed random seed and the training-only preprocessing pipeline.
+## 9. Model Development and Evaluation
 
-| Test metric | Result |
+Logistic Regression was selected because the target variable contains two possible outcomes: Purchase and No Purchase.
+
+The dataset was divided into:
+
+- Training data: 8,000 records (80%)
+- Testing data: 2,000 records (20%)
+
+The model was evaluated using the following metrics:
+
+| Evaluation Metric | Result |
 |---|---:|
 | Accuracy | 70.35% |
 | Precision | 72.60% |
 | Recall | 87.11% |
-| F1-score | 79.20% |
+| F1-Score | 79.20% |
 | ROC-AUC | 0.7400 |
 
-The confusion matrix is:
+### Confusion Matrix
 
 | Actual / Predicted | No Purchase | Purchase |
 |---|---:|---:|
 | No Purchase | 278 | 426 |
 | Purchase | 167 | 1,129 |
 
-The model identifies 1,129 of the 1,296 actual purchases in the test set. It also labels 426 no-purchase sessions as purchases. This means the model has useful purchase recall, but ShopSmart should consider the cost of contacting customers who do not end up purchasing. The ROC-AUC of 0.7400 indicates better ranking performance than a random baseline on this test split; it is not a guarantee of real-world performance.
+The model correctly identified 1,129 actual purchase sessions out of 1,296 in the test dataset.
 
-The script saves the exact metrics to `evaluation_results.json` and regenerates the evaluation charts on every run.
+It also classified 426 no-purchase sessions as purchases. This shows that the model identifies a large proportion of purchasing sessions, but it also produces false positives.
 
-## 10. Business insights for ShopSmart
+The results should be considered together rather than judging the model using accuracy alone.
 
-- The higher purchase rates observed among Premium members and Email traffic sessions suggest that these groups may be useful to study when planning customer communication.
-- Higher average cart activity and cart value among purchasers support examining cart activity as part of purchase-intent analysis.
-- The model can help create a shortlist of sessions for further marketing review. A campaign should still be tested before assuming it improves conversion.
-- The false-positive count matters: sending an offer to a customer who does not purchase has a cost. ShopSmart should choose a prediction threshold based on campaign cost and expected value rather than relying on accuracy alone.
-- Results can support data-informed decisions, but should be monitored on newer customer data before any live deployment.
+## 10. Business Insights and Recommendations
 
-## 11. Predicting new customers
+Based on the analysis, the following points may be useful for ShopSmart:
 
-The four sample customer records are defined once in `ecommerce_purchase_prediction.py` and are used by both the notebook and script. The predictions are saved to `sample_customer_predictions.csv`.
+- Study Premium membership customers to understand their purchasing behaviour.
+- Explore email traffic campaigns because these sessions show a higher observed purchase rate in the dataset.
+- Examine cart activity and cart value as potential indicators of purchase intent.
+- Use model predictions to shortlist customer sessions for further marketing review.
+- Consider the cost of false-positive predictions when selecting a classification threshold.
+- Monitor performance on newer customer data before considering real-world deployment.
 
-For another set of customer details, use `predict_new_customers.py`. Provide the original input columns with category labels (for example, `Gender="Female"` and `Device_Type="Mobile"`). The saved pipeline handles missing values, outlier capping, encoding and scaling before prediction. All required feature names are stored with the model.
+These are recommendations for further investigation, not guaranteed ways to increase sales.
 
-## 12. How to run the project
+## 11. Predicting New Customers
 
-Open a terminal in the project folder and install the dependencies:
+The project includes a separate script for predicting purchase decisions for new customer records.
+
+- `predict_new_customers.py` accepts customer details using the original input column names.
+- Category values can be supplied in readable form, such as `Mobile`, `Email` and `Premium`.
+- The saved preprocessing pipeline handles missing values, outlier capping, encoding and scaling.
+- Predictions are saved to `sample_customer_predictions.csv`.
+
+Four sample customer records are also defined in the main Python script and reused by the notebook.
+
+## 12. Saved Model Files
+
+The project saves the following model artifacts:
+
+| File | Purpose |
+|---|---|
+| `purchase_prediction_pipeline.joblib` | Complete fitted preprocessing and prediction pipeline |
+| `preprocessing_pipeline.joblib` | Fitted preprocessing steps |
+| `logistic_regression_model.joblib` | Trained Logistic Regression model |
+| `feature_names.joblib` | Original input feature order |
+| `transformed_feature_names.joblib` | Feature names after encoding |
+| `model_metadata.json` | Model configuration and evaluation information |
+
+## 13. How to Run the Project
+
+### Step 1: Install dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-Run the full analysis, model training, evaluation, graph generation and sample predictions:
+### Step 2: Run the main analysis
 
 ```bash
 python ecommerce_purchase_prediction.py
 ```
 
-Run the separate saved-model prediction example:
+This runs the analysis, model training, evaluation, chart generation and sample predictions.
+
+### Step 3: Predict new customers
 
 ```bash
 python predict_new_customers.py
 ```
 
-Open the notebook:
+### Step 4: Open the Jupyter Notebook
 
 ```bash
 jupyter notebook Ecommerce_Purchase_Prediction.ipynb
 ```
 
-Run all notebook cells in order. The notebook calls the same Python script, so the preprocessing, model, sample customer records, graph filenames and evaluation results stay consistent.
+Run the notebook cells in order.
 
-## 13. Saved model files
+## 14. Limitations and Future Improvements
 
-- `model/purchase_prediction_pipeline.joblib` — complete fitted preprocessing and Logistic Regression pipeline; use this for new customer predictions.
-- `model/preprocessing_pipeline.joblib` — fitted imputers, outlier limits, encoder and scalers.
-- `model/logistic_regression_model.joblib` — fitted Logistic Regression estimator.
-- `model/feature_names.joblib` — original input feature order.
-- `model/transformed_feature_names.joblib` — feature names after encoding.
-- `model/model_metadata.json` — target labels, feature groups, settings and evaluation metrics.
+- The evaluation uses one stratified train-test split. Cross-validation could provide a stronger evaluation.
+- The model depends on the features and patterns available in the supplied dataset.
+- Logistic Regression may not capture every complex or non-linear customer behaviour pattern.
+- The model produces false-positive predictions, so the classification threshold should be reviewed according to business requirements.
+- The observed relationships do not establish cause and effect.
+- Model performance should be monitored using newer customer data before deployment.
 
-## 14. Limitations and future improvements
-
-- The evaluation uses one stratified train-test split. Cross-validation and testing on a later time period would give a stronger estimate of how the model may perform on future sessions.
-- The model is limited to the columns and patterns present in the supplied dataset. Customer behaviour can change over time.
-- Logistic Regression provides a relatively simple decision boundary and may not capture every non-linear relationship.
-- The model's recall is higher than its precision, and the confusion matrix shows a noticeable number of false positives. The decision threshold should be reviewed against actual marketing costs.
-- Category relationships and feature coefficients show associations, not causal effects. A controlled campaign experiment is needed to measure whether a marketing action improves sales.
-- Before live use, ShopSmart should monitor model performance, check for changes in customer data and review privacy and responsible-use requirements.
-
-Possible future work includes cross-validation, threshold tuning based on business costs, testing on newer sessions, and comparing the required Logistic Regression model with other algorithms as a separate extension. The core project model remains Logistic Regression as specified in the Sapphire IQ brief.
+Future improvements could include threshold tuning, cross-validation, testing on newer sessions and comparing Logistic Regression with other classification algorithms as an extension.
 
 ## 15. Conclusion
 
-This project uses the original ShopSmart customer dataset to study purchase behaviour and train a Logistic Regression classifier. It completes the four Sapphire IQ objectives: exploratory analysis, preprocessing, model development, and evaluation with new-customer predictions. The updated workflow splits the data before fitting imputers, outlier limits, categorical encoders and scalers, which prevents the test data from influencing those steps. The saved pipeline also makes it possible to predict from raw customer details with readable categorical values.
+This project helped me apply machine learning techniques to an e-commerce purchase prediction problem.
 
-The test results show that the model identifies many of the purchasing sessions, while also producing false positives. The findings can help ShopSmart decide what customer behaviours and marketing segments to investigate further. The model is a starting point for analysis and should be validated on newer data before business deployment.
+I explored the supplied customer dataset, performed preprocessing, trained a Logistic Regression classifier and evaluated its performance using multiple classification metrics.
+
+The final model achieved 70.35% accuracy and 0.7400 ROC-AUC on the test dataset. The saved pipeline also makes it possible to predict purchase outcomes for new customer records using the original input features.
+
+Overall, this project provided practical experience in exploratory data analysis, machine learning pipelines, model evaluation and customer purchase prediction.
